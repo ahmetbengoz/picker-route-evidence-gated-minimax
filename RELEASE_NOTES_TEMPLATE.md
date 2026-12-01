@@ -1,4 +1,4 @@
-# v1.0.0 — Evidence-Gated Minimax Picker-Route Analysis
+# v1.0.1 — Evidence-Gated Minimax Picker-Route Analysis
 
 Reproducible computational materials for *When Is Picker-Route Improvement Reliable? An Evidence-Gated Minimax Study Using WMS-Derived Warehouse Data*.
 
@@ -7,3 +7,5 @@ This version uses a publicly available, anonymized WMS-derived footwear warehous
 This is modeled coordinate-distance analysis. It does not claim measured worker travel time, verified energy savings, field-validated network distances, or financial savings.
 
 For blind peer review, use an anonymous supplementary ZIP rather than linking this author-identifying public release.
+
+**Provenance note:** The earlier `v.1.0.0` GitHub tag was made before the source data, code and outputs were uploaded. This corrected release is the complete, verified archive. Use only its version-specific Zenodo DOI for citation once archived.
