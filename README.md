@@ -1,70 +1,57 @@
-# Evidence-gated robust picker-route improvement with WMS-derived data
+# Certified picker route improvement
 
-Reproducibility repository for the independent research manuscript:
+Computational supplement for **Certifying Picker Route Improvements under Data and Distance Model Uncertainty**.
 
-**When Is Picker-Route Improvement Reliable? An Evidence-Gated Minimax Study Using WMS-Derived Warehouse Data**
+This repository contains the verified v2.0.0 computational study. The journal receives a separate anonymous reviewer package. All four original source CSVs needed to run it are included, unchanged. No download is necessary. Dataset DOI: https://doi.org/10.17632/pf2w725pw3.1 (CC BY 4.0; original authorship and attribution in SOURCE_LICENSE_ATTRIBUTION.txt).
 
-## What the repository contains
+## Reproduce from a fresh extraction
 
-This research studies when a change to a modeled warehouse picker route remains beneficial under a defined set of 27 alternative coordinate-distance assumptions. It is not a study of actual measured picker travel times, labor-cost savings or field-validated warehouse walking paths.
+    python -m pip install -r requirements.txt
+    python analysis.py
+    python exact_validation.py
+    python plot_figures.py
+    python verify.py
 
-The operational workload originated from a footwear-manufacturing warehouse WMS dataset published on Mendeley Data (DOI: [10.17632/pf2w725pw3.1](https://doi.org/10.17632/pf2w725pw3.1)). This public dataset has been anonymized/transformed by its source authors. The four input CSVs redistributed in `source/` are **unaltered original files**; see `SOURCE_LICENSE_ATTRIBUTION.txt` for attribution and CC BY 4.0 licensing details. This repository does **not** claim ownership of the source data.
+Run in that order. The scripts locate input files relative to their own location and create outputs/ and figures/. A normal run takes under a minute on the verification machine; runtime varies. Shipped output files are reference results and are replaced when rerun.
+
+## Expected results
+
+- 9,707 generated source picking waves; 5,251 primary waves.
+- 38,846 order rows use an explicitly declared size-code harmonization. It is an analytical assumption, not a confirmed source correction. Raw and harmonized line audits are both provided.
+- Nominal 2-opt: 7.3556073115% aggregate nominal reduction, 1,303 reversals within the continuous alpha interval.
+- Two-start baseline-relative minimax: 2,239 waves accepted at 1%, 5.3874812125% aggregate nominal reduction, no reversal for the three anchors and alpha in [0.5, 2].
+- Exact nominal DP: 250 stratified instances; nominal 2-opt matches 230 optima.
+- Exhaustive robust enumeration: 100 stratified instances with up to 8 horizontal stops; two-start local search matches the exact robust objective in 97.
+
+The baseline is a constructed deterministic NN route. Costs are horizontal weighted Manhattan coordinate proxies. They do not establish physical aisle feasibility, measured walking time, field savings or financial returns. Shelf height is not treated as travel between floors. All percentages are relative to the stated reference.
 
 ## Files
 
-- `source/Order Picking Dataset from a Warehouse of a Footwear Manufacturing Company/`: four source CSVs needed for reproducing the computation
-- `reproduce_robust_routes.py`: source checks, cohort definitions, nearest-neighbor and 2-opt routes
-- `robust_ensemble.py`: the 27-model minimax decision procedure and gate
-- `exact_small.py`: exact Held–Karp benchmark for a selected subset of 250 small waves
-- `plot_figures.py`: generates all four plots from outputs
-- `requirements.txt`: runtime dependencies
-- `outputs/`: full machine-readable decision outputs and audit reports
-- `figures/`: plots reproduced from the outputs
+- analysis.py: source reconciliation, explicit size mapping, reachable shelf eligibility, XY coalescing, conventional and minimax routes, continuous interval endpoint certificate, handling headroom, date bootstrap and sensitivity tables.
+- exact_validation.py: independently reconstructs all saved primary tours from source; exact nominal DP and exhaustive robust benchmarks.
+- plot_figures.py: three main and two supplementary figures, in PNG and vector PDF.
+- verify.py: source hashes and numeric invariants.
+- outputs/wave_audit.csv: every order-side wave including those absent from generated picking records.
+- outputs/raw_line_audit.csv and harmonized_line_audit.csv: item-size-level quantity comparisons; no silent size imputation.
+- outputs/route_decisions.csv: every evaluated fully mapped multi-stop wave, with primary-cohort flags and costs.
+- outputs/primary_tours.jsonl: actual visit sequences, XY points, reference and candidate endpoint costs for all primary waves.
+- outputs/exact_nominal.csv and exact_robust.csv: exact benchmark instances and gaps.
+- outputs/summary.json and data_audit.json: manuscript results and input checksums.
 
-## Run (from repository root)
+The minimax objective compares each candidate with a fixed NN baseline under the same model. It is not classical regret relative to a scenario-optimal route. Six endpoint checks certify the continuous interval because each fixed tour cost is affine in alpha. The full proof and the nontravel budget derivation are given in the manuscript and supplementary methods.
 
-```bash
-python -m pip install -r requirements.txt
-python reproduce_robust_routes.py
-python robust_ensemble.py
-python exact_small.py
-python plot_figures.py
-```
+## Reuse
 
-Run the scripts **in this order**. They write numeric results to `outputs/` and figures to `figures/`. They may take significant CPU time, particularly the 27-model minimax analysis.
+Analytical scripts are available under the MIT license in LICENSE. Original source data remain CC BY 4.0. For double-anonymous review, use the separate anonymized supplement supplied with the manuscript. This public repository identifies the software author.
 
-## Deterministic results to check
+## Version and citation
 
-- Strict evidence cohort: **5,327** picking waves
-- Nominal coordinate-distance reduction, NN to NN+2-opt: **7.2970%**
-- Ungated minimax nominal reduction: **4.2988%**
-- Minimax with ≥1% worst-case gate: **1,849 waves (34.71%)** and **3.9835%** nominal reduction
-- Nominal NN+2-opt route worsens under at least one of the tested scenarios for **1,662 waves**
-- Exact DP comparison: NN+2-opt equals optimum for **234 of 250** sampled small-wave cases
+Current software version: **2.0.0**.
 
-**These values are model calculations**. The sensitivity grid is a chosen stress-test set, not a probability model or estimate of real cost savings. Use the complete reports and code for interpretation.
+- Current release: https://github.com/ahmetbengoz/picker-route-evidence-gated-minimax/releases/tag/v2.0.0
+- Earlier archive DOI 10.5281/zenodo.24723897 reproduces the previous 27-scenario model, **not** the present 5,251-wave study. It remains a historical version and must not be cited as the archive for the current results.
+- Source data DOI remains 10.17632/pf2w725pw3.1.
 
-## Anonymized journal review
+Large reference CSV and JSONL outputs are stored as lossless gzip files. The readers support both compressed and uncompressed files. Running analysis.py regenerates ordinary CSV/JSONL outputs. Timing metadata are machine dependent.
 
-The public repository, GitHub releases and Zenodo records reveal the software creator. For a double-blind submission, supply the anonymous `GJES_Replication_2026.zip` separately to the journal, rather than citing this author-identified repository in the anonymous manuscript.
-
-## Version-specific archive DOI
-
-The complete, independently verified source/data/outputs release is **v1.0.1**:
-
-- GitHub release: https://github.com/ahmetbengoz/picker-route-evidence-gated-minimax/releases/tag/v1.0.1
-- Zenodo version-specific DOI: **https://doi.org/10.5281/zenodo.24723897**
-- Source of original operational data (separate authors and license): https://doi.org/10.17632/pf2w725pw3.1
-
-The earlier tag `v.1.0.0` was created before the full research files were deposited and must **not** be cited as the reproducible research release. The v1.0.1 tag and Zenodo deposit retain the archived content; this README update only adds the resolved DOI to the moving `main` branch.
-
-**Double-blind submission:** this public repository and its Zenodo record reveal the researcher's identity. The anonymous manuscript and reviewer supplement deliberately omit their URLs; the editorial cover letter can privately provide them.
-
-
-## Licensing
-
-The original data are licensed by their source authors under **CC BY 4.0**, with attribution in `SOURCE_LICENSE_ATTRIBUTION.txt`. The analytical scripts can be released under MIT (see `LICENSE`), while retaining the source data's separate CC BY obligations.
-
-## Continuous integration
-
-The GitHub Actions workflow `verify-reproduction.yml` checks the original input SHA-256 hashes, basic output invariants and Python syntax on push. The optional `full_reproduction` workflow-dispatch input reruns the CPU-intensive experiment. It does not interpret modeled distances as measured walking time.
+See CITATION.cff for authorship and citation metadata. No unassigned new DOI is claimed.

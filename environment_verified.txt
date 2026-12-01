@@ -1,0 +1,5 @@
+Python 3.12.14
+numpy 2.3.5
+pandas 2.2.3
+matplotlib 3.10.8
+CPU times are machine dependent. Numerical results are deterministic for the declared tie rules and seeds.

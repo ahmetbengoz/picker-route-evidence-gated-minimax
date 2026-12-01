@@ -1,76 +1,34 @@
 #!/usr/bin/env python3
-"""Regenerate four displayed figures from anonymized route-analysis CSV outputs.
-
-Usage from supplementary ZIP root: python plot_figures.py
-All modeled distance effects are computational, not observed field savings.
-"""
-from pathlib import Path
+"""Regenerate manuscript figures from computed tables only."""
+import json
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-
-ROOT=Path(__file__).parent
-OUT=ROOT/'outputs'
-FIG=ROOT/'figures';FIG.mkdir(parents=True,exist_ok=True)
-a=pd.read_csv(OUT/'wave_route_decisions.csv')
-b=pd.read_csv(OUT/'robust_minimax_routes.csv')
-m=b.merge(a[['waveNumber','month']],on='waveNumber',validate='one_to_one')
-assert len(m)==5327
-m['minimax_gate_length']=m.robust_opt_nominal.where(m.robust_gate,m.nominal_nn)
-m['conventional_gate_length']=a.set_index('waveNumber').loc[m.waveNumber,'robust_distance'].to_numpy()
-
-# Figure 1
-fig,ax=plt.subplots(figsize=(12,2.4));ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis('off')
-items=['Source audit\nWMS-derived waves\n& storage codes',
-       'Evidence gate\nQuantity matching\n& geocoding',
-       'Nominal routing\nNearest neighbor\n& local 2-opt',
-       '27-model stress\n3 anchors × 3 x-weights\n× 3 level penalties',
-       'Risk-sensitive choice\nMinimax 2-opt\n+ 1% gate']
-pos=[.015,.218,.421,.624,.827]
-for x,t in zip(pos,items):
-    ax.add_patch(FancyBboxPatch((x,.22),.156,.57,
-        boxstyle='round,pad=0.012,rounding_size=0.03',
-        transform=ax.transAxes,edgecolor='#404040',facecolor='#f4f4f4',linewidth=1))
-    ax.text(x+.078,.505,t,ha='center',va='center',fontsize=9.4,transform=ax.transAxes)
-for i in range(4):
-    ax.annotate('',xy=(pos[i+1]-.01,.505),xytext=(pos[i]+.173,.505),
-        xycoords='axes fraction',textcoords='axes fraction',
-        arrowprops=dict(arrowstyle='->',lw=1.5))
-fig.tight_layout();fig.savefig(FIG/'Figure1_Evidence_Gated_Workflow.png',dpi=300,bbox_inches='tight');plt.close(fig)
-
-# Figure 2
-labels=['NN baseline','Nominal 2-opt','Nominal 2-opt\nwith 27-model gate',
-        'Minimax 2-opt','Minimax 2-opt\nwith 27-model gate']
-bas=float(m.nominal_nn.sum())
-vals=[0,100*(bas-m.nominal_2opt.sum())/bas,
-      100*(bas-m.conventional_gate_length.sum())/bas,
-      100*(bas-m.robust_opt_nominal.sum())/bas,
-      100*(bas-m.minimax_gate_length.sum())/bas]
-assert abs(vals[1]-7.2970071875693225)<1e-8
-fig,ax=plt.subplots(figsize=(8,4.7));bars=ax.barh(labels,vals)
-ax.set_xlim(0,9);ax.set_xlabel('Nominal modeled coordinate-distance reduction (%)');ax.invert_yaxis()
-for rect,v in zip(bars,vals):ax.text(v+.08,rect.get_y()+rect.get_height()/2,f'{v:.2f}%',va='center',fontsize=9)
-fig.tight_layout();fig.savefig(FIG/'Figure2_Model_Comparison.png',dpi=300,bbox_inches='tight');plt.close(fig)
-
-# Figure 3
-monthly=m.groupby('month').agg(NN=('nominal_nn','sum'),nominal=('nominal_2opt','sum'),
-                               robust=('minimax_gate_length','sum'),waves=('waveNumber','size'))
-monthly['nominal_pct']=100*(monthly.NN-monthly.nominal)/monthly.NN
-monthly['robust_pct']=100*(monthly.NN-monthly.robust)/monthly.NN
-fig,ax=plt.subplots(figsize=(8,4.5));ax.plot(monthly.index,monthly.nominal_pct,'o-',label='Nominal 2-opt')
-ax.plot(monthly.index,monthly.robust_pct,'s--',label='Minimax with gate')
-ax.set_ylabel('Modeled reduction relative to NN (%)');ax.set_xlabel('2023 order month')
-ax.tick_params(axis='x',labelrotation=40);ax.legend()
-fig.tight_layout();fig.savefig(FIG/'Figure3_Monthly_Stability.png',dpi=300,bbox_inches='tight');plt.close(fig)
-
-# Figure S1
-T=pd.DataFrame([{'threshold_pct':v, 'eligible_pct':100*float((m.robust_min_gain_pct>=v-1e-10).mean())}
-                for v in [0,.5,1,2,5]])
-fig,ax=plt.subplots(figsize=(7.1,4.4))
-ax.plot(T.threshold_pct,T.eligible_pct,'o-');ax.set_xlabel('Minimum gain required under every scenario (%)')
-ax.set_ylabel('Eligible waves (%)');ax.set_ylim(0,100)
-fig.tight_layout();fig.savefig(FIG/'FigureS1_Gate_Threshold_Sensitivity.png',dpi=300,bbox_inches='tight');plt.close(fig)
-print('Regenerated all four figures in',FIG)
+from analysis import ROOT,OUT
+FIG=ROOT/'figures';FIG.mkdir(exist_ok=True)
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'ps.fonttype':42,'savefig.dpi':400})
+def save(fig,name):
+ for ext in ['png','pdf']:fig.savefig(FIG/(name+'.'+ext),dpi=400,bbox_inches='tight',facecolor='white')
+ plt.close(fig)
+fig,ax=plt.subplots(figsize=(5.9,5.1));ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis('off')
+items=[(.91,'Source workload\n9,707 generated picking waves'),(.72,'Reconcile product and size quantities\nMap codes and retain manual shelf levels'),(.53,'Primary cohort\n5,251 waves with at least two horizontal stops'),(.34,'Generate routes and certify six endpoints\nThree anchors and continuous α ∈ [0.5, 2]')]
+for y,t in items:
+ ax.add_patch(FancyBboxPatch((.1,y-.062),.80,.124,boxstyle='round,pad=0.01',facecolor='#f1f4f6',edgecolor='#455a64',lw=.8));ax.text(.5,y,t,ha='center',va='center',fontsize=9)
+for i in range(len(items)-1):ax.annotate('',xy=(.5,items[i+1][0]+.075),xytext=(.5,items[i][0]-.075),arrowprops={'arrowstyle':'->','color':'#455a64'})
+for x,t,col in [(.25,'Worst gain ≥ 1%\nAccept 2,239 waves','#e1efed'),(.75,'Worst gain < 1%\nRetain NN for 3,012 waves','#f4e9df')]:
+ ax.add_patch(FancyBboxPatch((x-.215,.06),.43,.12,boxstyle='round,pad=.01',facecolor=col,edgecolor='#455a64',lw=.8));ax.text(x,.12,t,ha='center',va='center',fontsize=9);ax.annotate('',xy=(x,.19),xytext=(.5,.265),arrowprops={'arrowstyle':'->','color':'#455a64'})
+save(fig,'Figure1_Workflow')
+c=pd.read_csv(OUT/'method_comparison.csv');fig,ax=plt.subplots(figsize=(5.9,3.8));y=np.arange(3)
+ax.barh(y-.18,c.ungated_reduction_pct,height=.33,label='Candidate on every wave',color='#98a6b0');ax.barh(y+.18,c.gated_reduction_pct,height=.33,label='After 1% certificate gate',color='#236c70')
+for yy,uu,gg in zip(y,c.ungated_reduction_pct,c.gated_reduction_pct):
+ ax.text(uu+.08,yy-.18,f'{uu:.2f}',va='center',fontsize=8);ax.text(gg+.08,yy+.18,f'{gg:.2f}',va='center',fontsize=8)
+ax.set_yticks(y,['Nominal 2-opt','Single-start\nminimax','Two-start\nminimax']);ax.invert_yaxis();ax.set_xlim(0,8.5);ax.set_xlabel('Aggregate nominal coordinate-cost reduction (%)');ax.legend(frameon=False,loc='upper center',bbox_to_anchor=(0.5,1.20),fontsize=8);ax.grid(axis='x',alpha=.15);ax.set_axisbelow(True);fig.tight_layout();save(fig,'Figure2_Methods')
+h=pd.read_csv(OUT/'handling_sensitivity.csv');fig,ax=plt.subplots(figsize=(5.9,3.7));ax.plot(h.nontravel_H_over_nominal_nn,h.eligible_pct,'o-',color='#236c70',lw=1.6)
+for x,y in zip(h.nontravel_H_over_nominal_nn,h.eligible_pct):ax.annotate(f'{y:.1f}%',(x,y),xytext=(0,8),textcoords='offset points',ha='center',fontsize=8)
+ax.set_xlabel('Assumed common nontravel cost H / nominal NN cost');ax.set_ylabel('Waves meeting a 1% total-cost condition (%)');ax.set_ylim(0,50);ax.grid(alpha=.15);fig.tight_layout();save(fig,'Figure3_Handling')
+m=pd.read_csv(OUT/'monthly.csv');fig,ax=plt.subplots(figsize=(5.9,3.7));x=np.arange(len(m));ax.plot(x,m.nominal_pct,'o-',color='#6d7f8a',label='Nominal 2-opt');ax.plot(x,m.robust_pct,'s--',color='#236c70',label='Two-start minimax with gate');ax.set_xticks(x,[t[-2:] for t in m.month]);ax.set_xlabel('2023 order month');ax.set_ylabel('Aggregate nominal reduction (%)');ax.legend(frameon=False,fontsize=8);ax.grid(alpha=.15);fig.tight_layout();save(fig,'FigureS1_Monthly')
+t=pd.read_csv(OUT/'threshold_sensitivity.csv');fig,ax=plt.subplots(figsize=(5.9,3.7));ax.plot(t.threshold_pct,t.accepted_pct,'o-',color='#236c70');ax.set_xlabel('Minimum reduction over the entire interval (%)');ax.set_ylabel('Certificate eligibility (%)');ax.set_ylim(0,105);ax.grid(alpha=.15);fig.tight_layout();save(fig,'FigureS2_Threshold')
+print('Generated five figures in PNG and vector PDF')

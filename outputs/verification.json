@@ -1,0 +1,9 @@
+{
+  "source_hashes_checked": 4,
+  "primary_waves": 5251,
+  "gated_waves": 2239,
+  "gated_reduction_pct": 5.387481212451514,
+  "source_to_certificate_audit": "passed",
+  "exact_nominal_cases": 250,
+  "exact_robust_cases": 100
+}

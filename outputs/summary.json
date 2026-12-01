@@ -1,0 +1,156 @@
+{
+  "primary_waves": 5251,
+  "nominal_nn_total": 14091780.0,
+  "methods": [
+    {
+      "method": "Nominal 2-opt",
+      "waves": 5251,
+      "ungated_reduction_pct": 7.355607311496489,
+      "reversal_waves": 1303,
+      "accepted_waves": 1492,
+      "accepted_pct": 28.413635498000385,
+      "gated_reduction_pct": 4.434571076187678
+    },
+    {
+      "method": "Single-start minimax",
+      "waves": 5251,
+      "ungated_reduction_pct": 4.885443854502412,
+      "reversal_waves": 0,
+      "accepted_waves": 2118,
+      "accepted_pct": 40.33517425252333,
+      "gated_reduction_pct": 4.6285990840050015
+    },
+    {
+      "method": "Two-start minimax",
+      "waves": 5251,
+      "ungated_reduction_pct": 5.679126412703009,
+      "reversal_waves": 0,
+      "accepted_waves": 2239,
+      "accepted_pct": 42.63949723862122,
+      "gated_reduction_pct": 5.387481212451514
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold_pct": 0,
+      "accepted_waves": 5251,
+      "accepted_pct": 100.0,
+      "nominal_reduction_pct": 5.679126412703009
+    },
+    {
+      "threshold_pct": 0.5,
+      "accepted_waves": 2516,
+      "accepted_pct": 47.914682917539515,
+      "nominal_reduction_pct": 5.514321114862708
+    },
+    {
+      "threshold_pct": 1.0,
+      "accepted_waves": 2239,
+      "accepted_pct": 42.63949723862122,
+      "nominal_reduction_pct": 5.387481212451514
+    },
+    {
+      "threshold_pct": 2.0,
+      "accepted_waves": 1897,
+      "accepted_pct": 36.12645210436107,
+      "nominal_reduction_pct": 5.133176930096837
+    },
+    {
+      "threshold_pct": 5.0,
+      "accepted_waves": 1118,
+      "accepted_pct": 21.291182631879643,
+      "nominal_reduction_pct": 4.043123012138992
+    }
+  ],
+  "bootstrap": {
+    "nominal_2opt": [
+      7.033028097544057,
+      7.676273152686697
+    ],
+    "nominal_gated": [
+      4.139759099236796,
+      4.736277147255181
+    ],
+    "minimax": [
+      5.355768872799446,
+      5.998994483916457
+    ],
+    "minimax_gated": [
+      5.067143173107233,
+      5.716878465953792
+    ],
+    "gated_minimax_minus_gated_nominal_pp": [
+      0.8501677598906565,
+      1.056357329288081
+    ],
+    "dates": 175,
+    "repetitions": 2000,
+    "seed": 20261201
+  },
+  "handling_cap_ratio_quantiles_among_accepted": {
+    "0.25": 1.8584918834002444,
+    "0.5": 4.35253164556962,
+    "0.75": 8.07941695808925
+  },
+  "expanded_interval_reversal_waves": 86,
+  "expanded_interval_1pct_accepted": 1911,
+  "expanded_interval_reversals_among_main_accepted": 53,
+  "dense_certificate_max_error": 4.440892098500626e-16,
+  "routing_seconds_quantiles": {
+    "0.5": 0.0003695740000466685,
+    "0.95": 0.0009098480000488962,
+    "1": 0.013698220999913246
+  },
+  "maximum_horizontal_stops": 24,
+  "minimum_horizontal_stops": 2,
+  "primary_months": [
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10"
+  ],
+  "handling_sensitivity": [
+    {
+      "nontravel_H_over_nominal_nn": 0,
+      "eligible_waves": 2239,
+      "eligible_pct": 42.63949723862122
+    },
+    {
+      "nontravel_H_over_nominal_nn": 0.5,
+      "eligible_waves": 2050,
+      "eligible_pct": 39.04018282231956
+    },
+    {
+      "nontravel_H_over_nominal_nn": 1,
+      "eligible_waves": 1914,
+      "eligible_pct": 36.45019996191202
+    },
+    {
+      "nontravel_H_over_nominal_nn": 2,
+      "eligible_waves": 1652,
+      "eligible_pct": 31.46067415730337
+    },
+    {
+      "nontravel_H_over_nominal_nn": 5,
+      "eligible_waves": 985,
+      "eligible_pct": 18.75833174633403
+    }
+  ],
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "nominal_costs": {
+    "nominal_2opt": 13055244.0,
+    "minimax": 13291490.0,
+    "minimax_gated": 13332588.0
+  }
+}

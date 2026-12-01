@@ -1,0 +1,66 @@
+{
+  "source_rows": {
+    "Customer_Order.csv": 122370,
+    "Picking_Wave.csv": 215192,
+    "Storage_Location.csv": 2292,
+    "Support_Points_Navigation.csv": 44
+  },
+  "order_waves": 9784,
+  "pick_waves": 9707,
+  "absent_pick_waves": 77,
+  "all_mapped": 7323,
+  "mapped_harmonized_line_match": 5662,
+  "manual_reconciled": 5661,
+  "primary": 5251,
+  "raw_size_primary": 681,
+  "raw_line_mismatch_waves": 8220,
+  "harmonized_line_mismatch_waves": 2390,
+  "size_map": {
+    "35.0": 3.5,
+    "45.0": 4.5,
+    "55.0": 5.5,
+    "65.0": 6.5,
+    "75.0": 7.5,
+    "85.0": 8.5,
+    "95.0": 9.5,
+    "105.0": 10.5,
+    "115.0": 11.5,
+    "125.0": 12.5
+  },
+  "changed_size_rows": 38846,
+  "missing_order_size_rows": 16,
+  "unmapped_rows": 23609,
+  "unmapped_codes": {
+    "RC-01": 22979,
+    "RC-04": 361,
+    "RC-05": 100,
+    "C-102": 31,
+    "C-026": 27,
+    "RC-03": 19,
+    "ZN-COR": 15,
+    "K-26-20": 12,
+    "G-25-10": 12,
+    "K-25-20": 10,
+    "E-25-20": 8,
+    "EX-11": 6,
+    "C-014": 6,
+    "C-022": 5,
+    "J-25-20": 4,
+    "C-061": 4,
+    "I-25-20": 4,
+    "EX-01": 2,
+    "C-024": 1,
+    "EX-04": 1,
+    "C-023": 1,
+    "C-021": 1
+  },
+  "replenishment_wave_ids": [
+    41074
+  ],
+  "source_sha256": {
+    "Picking_Wave.csv": "4065a8a94f68c402ef4543245373ac91f6835ecdf34a1e4674cb6981b394b88c",
+    "Storage_Location.csv": "2895d9da16b4d63e85a17bfe050cc77b72d5654298072d6fa3b1732b1c1d6cc3",
+    "Customer_Order.csv": "e28ae8ac9b368b9496b153fafb5af685bd94ba1530ffcb308dfcd5403601f325",
+    "Support_Points_Navigation.csv": "848dd2bafd5cce8506555e5fc83369eb985cb446edd84d3fa259f19be449c479"
+  }
+}
