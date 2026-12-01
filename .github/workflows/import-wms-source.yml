@@ -20,7 +20,7 @@ jobs:
       - name: Fetch DOI-fixed Mendeley public dataset ZIP
         run: |
           set -euo pipefail
-          curl --fail --location --retry 4 --retry-delay 4 --connect-timeout 20 --max-time 240             'https://api.data.mendeley.com/datasets/pf2w725pw3/zip/file_downloaded?version=1'             --output /tmp/footwear-original.zip
+          curl --fail --location --retry 4 --retry-delay 4 --connect-timeout 20 --max-time 240             'https://data.mendeley.com/public-files/datasets/pf2w725pw3/zip/file_downloaded?version=1'             --output /tmp/footwear-original.zip
           unzip -t /tmp/footwear-original.zip | tail -2
       - name: Verify originals, export four source CSVs
         run: |
