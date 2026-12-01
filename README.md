@@ -48,10 +48,11 @@ Analytical scripts are available under the MIT license in LICENSE. Original sour
 
 Current software version: **2.0.0**.
 
+- Version-specific archive DOI: **https://doi.org/10.5281/zenodo.24724800**
 - Current release: https://github.com/ahmetbengoz/picker-route-evidence-gated-minimax/releases/tag/v2.0.0
 - Earlier archive DOI 10.5281/zenodo.24723897 reproduces the previous 27-scenario model, **not** the present 5,251-wave study. It remains a historical version and must not be cited as the archive for the current results.
 - Source data DOI remains 10.17632/pf2w725pw3.1.
 
 Large reference CSV and JSONL outputs are stored as lossless gzip files. The readers support both compressed and uncompressed files. Running analysis.py regenerates ordinary CSV/JSONL outputs. Timing metadata are machine dependent.
 
-See CITATION.cff for authorship and citation metadata. No unassigned new DOI is claimed.
+See CITATION.cff for authorship and citation metadata. The assigned version-specific DOI reproduces the v2.0.0 results.
