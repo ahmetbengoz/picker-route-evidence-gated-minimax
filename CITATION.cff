@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  Cite the version-specific Zenodo DOI after it is released. Until then,
+  cite the repository URL and the original source dataset independently.
+type: software
+title: "When Is Picker-Route Improvement Reliable? Evidence-Gated Minimax Routing Study (Code and Data)"
+authors:
+  - family-names: Bengoz
+    given-names: Ahmet
+repository-code: "https://github.com/ahmetbengoz/picker-route-evidence-gated-minimax"
+version: "1.0.0"
+abstract: >-
+  Reproduction scripts and results for a model-based route decision
+  sensitivity study using publicly available, anonymized WMS-derived
+  footwear warehouse workload data. Includes source-data attribution,
+  evidence gates, stress models and exact small-instance benchmarks.
+keywords:
+  - order picking
+  - warehouse routing
+  - robust optimization
+  - minimax
+  - WMS dataset
