@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'Picker_Route_Repository_v1_Complete.zip'
+      - '.github/workflows/ingest-research-package.yml'
 
 permissions:
   contents: write
@@ -39,6 +40,13 @@ jobs:
                   out=pathlib.Path(*rel.parts)
                   out.parent.mkdir(parents=True,exist_ok=True)
                   out.write_bytes(z.read(entry))
+              # GitHub Actions GITHUB_TOKEN cannot add workflow files unless it has workflows permission.
+              # Retain this upstream workflow as a non-executable template; validate all research files normally.
+              workflow=pathlib.Path('.github/workflows/verify-reproduction.yml')
+              assert workflow.exists(), 'Missing workflow template from original research package'
+              template=pathlib.Path('ci/verify-reproduction.yml.example')
+              template.parent.mkdir(parents=True,exist_ok=True)
+              workflow.rename(template)
               assert pathlib.Path('reproduce_robust_routes.py').exists()
               assert pathlib.Path('robust_ensemble.py').exists()
               assert pathlib.Path('exact_small.py').exists()
