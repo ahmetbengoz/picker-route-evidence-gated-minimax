@@ -8,7 +8,7 @@ authors:
   - family-names: Bengoz
     given-names: Ahmet
 repository-code: "https://github.com/ahmetbengoz/picker-route-evidence-gated-minimax"
-version: "1.0.0"
+version: "1.0.1"
 abstract: >-
   Reproduction scripts and results for a model-based route decision
   sensitivity study using publicly available, anonymized WMS-derived
