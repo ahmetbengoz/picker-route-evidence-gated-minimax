@@ -1,0 +1,76 @@
+name: Ingest verified independent research package
+
+on:
+  push:
+    paths:
+      - 'Picker_Route_Repository_v1_Complete.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  import-verify-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate exact uploaded archive and safely extract
+        run: |
+          python - <<'PY'
+          import hashlib, zipfile, pathlib, os
+          name=pathlib.Path('Picker_Route_Repository_v1_Complete.zip')
+          assert name.is_file(), 'Expected archive not uploaded'
+          actual=hashlib.sha256(name.read_bytes()).hexdigest()
+          expected='3b226c03719a6fa67e55966c93c041bc4273a9092d63341a18a2c98d0244ea73'
+          assert actual==expected, f'Unexpected archive bytes: {actual}'
+          with zipfile.ZipFile(name) as z:
+              members=[x for x in z.infolist() if not x.is_dir()]
+              assert len(members)==34, f'Archive has {len(members)} files, expected 34'
+              assert z.testzip() is None, 'Corrupted ZIP member'
+              for entry in members:
+                  rel=pathlib.PurePosixPath(entry.filename)
+                  assert not rel.is_absolute() and '..' not in rel.parts
+                  assert not str(rel).startswith('.git/') and rel.parts[0] != '.git'
+                  out=pathlib.Path(*rel.parts)
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  out.write_bytes(z.read(entry))
+              assert pathlib.Path('reproduce_robust_routes.py').exists()
+              assert pathlib.Path('robust_ensemble.py').exists()
+              assert pathlib.Path('exact_small.py').exists()
+              assert pathlib.Path('plot_figures.py').exists()
+          name.unlink()
+          PY
+      - name: Validate all source hashes, output invariants and Python syntax
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('.')
+          dat=p/'source/Order Picking Dataset from a Warehouse of a Footwear Manufacturing Company'
+          manifest=json.loads((p/'outputs/results_manifest.json').read_text())
+          for name,expected in manifest['audit']['source_sha256'].items():
+              f=dat/name
+              assert f.is_file(),f'Missing input: {name}'
+              actual=hashlib.sha256(f.read_bytes()).hexdigest()
+              assert actual==expected,f'Bad source hash: {name}'
+          strict=next(a for a in manifest['cohorts'] if a['cohort']=='strict_matched_mapped')
+          assert strict['waves']==5327
+          report=json.loads((p/'outputs/minimax_report.json').read_text())
+          assert report['waves']==5327 and report['minimax_1pct_gate_waves']==1849
+          for name in ['reproduce_robust_routes.py','robust_ensemble.py','exact_small.py','plot_figures.py']:
+              compile((p/name).read_bytes(),name,'exec')
+          print('VERIFIED: four exact inputs, four scripts, scientific outputs')
+          PY
+      - name: Commit all verified source code, data and results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git add -f source/
+          git add -u
+          git commit -m "Import verified GJES picker-route study: 34 files [skip ci]"
+          git push origin HEAD:main
