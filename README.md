@@ -50,7 +50,7 @@ The public repository, GitHub releases and Zenodo records reveal the software cr
 
 ## DOI and release status
 
-Do not invent a Zenodo DOI. Release v1.0.0 should be published only after the repository includes all four verified input CSVs, all scripts, numeric outputs, figures and a successful integrity check. Enable the repository in Zenodo first. After Zenodo issues the version-specific DOI, add the actual DOI link here and in editor-only correspondence as appropriate. Do not mix this research with the older four-OPS goal-programming project or its DOI.
+Do not invent a Zenodo DOI. The complete archive and scientific results were verified at commit 6bb4ae3 and the GitHub integrity workflow passes. The previously created tag `v.1.0.0` predates the complete dataset and must not be used as the study archive. The corrected fully populated version is `v1.0.1`. Enable the repository in Zenodo first. After Zenodo issues the version-specific DOI, add the actual DOI link here and in editor-only correspondence as appropriate. Do not mix this research with the older four-OPS goal-programming project or its DOI.
 
 ## Licensing
 
