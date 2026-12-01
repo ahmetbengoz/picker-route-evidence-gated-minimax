@@ -48,9 +48,18 @@ Run the scripts **in this order**. They write numeric results to `outputs/` and 
 
 The public repository, GitHub releases and Zenodo records reveal the software creator. For a double-blind submission, supply the anonymous `GJES_Replication_2026.zip` separately to the journal, rather than citing this author-identified repository in the anonymous manuscript.
 
-## DOI and release status
+## Version-specific archive DOI
 
-Do not invent a Zenodo DOI. The complete archive and scientific results were verified at commit 6bb4ae3 and the GitHub integrity workflow passes. The previously created tag `v.1.0.0` predates the complete dataset and must not be used as the study archive. The corrected fully populated version is `v1.0.1`. Enable the repository in Zenodo first. After Zenodo issues the version-specific DOI, add the actual DOI link here and in editor-only correspondence as appropriate. Do not mix this research with the older four-OPS goal-programming project or its DOI.
+The complete, independently verified source/data/outputs release is **v1.0.1**:
+
+- GitHub release: https://github.com/ahmetbengoz/picker-route-evidence-gated-minimax/releases/tag/v1.0.1
+- Zenodo version-specific DOI: **https://doi.org/10.5281/zenodo.24723897**
+- Source of original operational data (separate authors and license): https://doi.org/10.17632/pf2w725pw3.1
+
+The earlier tag `v.1.0.0` was created before the full research files were deposited and must **not** be cited as the reproducible research release. The v1.0.1 tag and Zenodo deposit retain the archived content; this README update only adds the resolved DOI to the moving `main` branch.
+
+**Double-blind submission:** this public repository and its Zenodo record reveal the researcher's identity. The anonymous manuscript and reviewer supplement deliberately omit their URLs; the editorial cover letter can privately provide them.
+
 
 ## Licensing
 
