@@ -1,0 +1,51 @@
+name: Publish verified corrected research release v1.0.1
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-verified-v1.0.1.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate source data, recorded results and Python scripts
+        run: |
+          python - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path('.')
+          data=p/'source/Order Picking Dataset from a Warehouse of a Footwear Manufacturing Company'
+          manifest=json.loads((p/'outputs/results_manifest.json').read_text())
+          assert len(manifest['audit']['source_sha256'])==4
+          for name,expected in manifest['audit']['source_sha256'].items():
+              f=data/name
+              assert f.exists(),f'Missing input: {name}'
+              actual=hashlib.sha256(f.read_bytes()).hexdigest()
+              assert actual==expected,f'Source mismatch: {name}'
+          strict=next(a for a in manifest['cohorts'] if a['cohort']=='strict_matched_mapped')
+          assert strict['waves']==5327
+          report=json.loads((p/'outputs/minimax_report.json').read_text())
+          assert report['minimax_1pct_gate_waves']==1849 and report['waves']==5327
+          for filename in ['reproduce_robust_routes.py','robust_ensemble.py','exact_small.py','plot_figures.py']:
+              compile((p/filename).read_bytes(),filename,'exec')
+          assert 'version: "1.0.1"' in (p/'CITATION.cff').read_text()
+          print('VERIFIED: four original data files, results and scripts; corrected version 1.0.1')
+          PY
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.1 >/dev/null 2>&1; then
+            echo "Release v1.0.1 already exists; refusing to replace it."
+            exit 0
+          fi
+          gh release create v1.0.1             --target "${GITHUB_SHA}"             --title "v1.0.1 — Evidence-Gated Minimax Picker-Route Analysis (Verified)"             --notes-file RELEASE_NOTES_TEMPLATE.md             --latest
+          gh release view v1.0.1 --json name,tagName,isDraft,isPrerelease,targetCommitish,url
