@@ -24,12 +24,16 @@ def main():
         assert np.all(np.diff(val)>0)
         q=np.array(query)
         return np.interp(q,key,val)+(np.minimum(q-key[0],0)+np.maximum(q-key[-1],0))*(mx if axis=='x' else my)
-    def all_models(transform,weights):
+    def all_models(transform,weights,check_components=False):
         hx=np.abs(transform(e.x2,'x')-transform(e.x1,'x'))
         vy=np.abs(transform(e.y2,'y')-transform(e.y1,'y'))
-        return np.array([dijkstra(csr_matrix((a*hx+vy,(start,end)),shape=(len(ix),len(ix))),directed=False) for a in weights])
+        def shortest(w):
+            return dijkstra(csr_matrix((w,(start,end)),shape=(len(ix),len(ix))),directed=False)
+        if check_components:
+            assert np.allclose(shortest(hx)+shortest(vy),shortest(hx+vy),atol=1e-9,rtol=0)
+        return np.array([shortest(a*hx+vy) for a in weights])
     costs=all_models(linear,[.5,1.,1.375,2.])
-    alt=all_models(interpolated,[.5,1.,2.])
+    alt=all_models(interpolated,[.5,1.,2.],check_components=True)
     raw,_,loc,_=point_data()
     grouped=raw.groupby('waveNumber').locations
     d=pd.read_csv(OUT/'layout_waves.csv').set_index('waveNumber')
