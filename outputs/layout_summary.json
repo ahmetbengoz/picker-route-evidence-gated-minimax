@@ -1,0 +1,110 @@
+{
+  "n": 5251,
+  "days": 175,
+  "joint_base_mean_m": 157.26826281671325,
+  "joint_selected_mean_m": 149.37732524629516,
+  "methods": {
+    "Planar screen": {
+      "accepted": 3816,
+      "fail_on_aisles": 1889,
+      "reverse_on_aisles": 1007,
+      "total_saved_m": 21567.9902798086,
+      "m_per_wave": 4.107406261627995,
+      "portfolio_pct": 2.6117197380217334,
+      "mean_saved_given_accepted": 5.651989067035796
+    },
+    "Planar candidate rechecked on aisles": {
+      "accepted": 1927,
+      "fail_on_aisles": 0,
+      "reverse_on_aisles": 0,
+      "total_saved_m": 28626.783201889542,
+      "m_per_wave": 5.451682194227679,
+      "portfolio_pct": 3.466485924487695,
+      "mean_saved_given_accepted": 14.855621796517665
+    },
+    "Nominal aisle 2-opt, aisle screen": {
+      "accepted": 2533,
+      "fail_on_aisles": 0,
+      "reverse_on_aisles": 0,
+      "total_saved_m": 40741.07505743353,
+      "m_per_wave": 7.758726920097797,
+      "portfolio_pct": 4.933434617472776,
+      "mean_saved_given_accepted": 16.08411964367688
+    },
+    "Aisle screen": {
+      "accepted": 2593,
+      "fail_on_aisles": 0,
+      "reverse_on_aisles": 0,
+      "total_saved_m": 42516.92723100295,
+      "m_per_wave": 8.096920059227376,
+      "portfolio_pct": 5.148476821839034,
+      "mean_saved_given_accepted": 16.39680957616774
+    },
+    "Joint screen": {
+      "accepted": 2520,
+      "fail_on_aisles": 0,
+      "reverse_on_aisles": 0,
+      "total_saved_m": 41435.31318226535,
+      "m_per_wave": 7.890937570418083,
+      "portfolio_pct": 5.0175015792057795,
+      "mean_saved_given_accepted": 16.442584596137046
+    }
+  },
+  "transfer": {
+    "plane_pass": 3816,
+    "also_graph_pass": 1927,
+    "fail_graph": 1889,
+    "reverse_graph": 1007,
+    "nominal_graph_longer": 824,
+    "fail_given_planar_pct": 49.5020964360587,
+    "projected_pass": 3581,
+    "pass_projected_fail_graph": 1656,
+    "fail_projected_pass_graph": 2
+  },
+  "cluster_95": {
+    "fail_among_plane_pct": [
+      47.96701473373969,
+      51.16953803920782
+    ],
+    "joint_reduction_pct": [
+      4.804312917142441,
+      5.233551650672766
+    ],
+    "joint_minus_planar_pp": [
+      2.242030578547534,
+      2.5662410290427577
+    ]
+  },
+  "exact": {
+    "joint_n": 100,
+    "joint_optima": 98,
+    "mean_gap_pp": 0.050964990775411945,
+    "max_gap_pp": 5.092936608911003,
+    "exact_can_pass": 24,
+    "found_pass": 23,
+    "nominal_n": 250,
+    "nominal_exact": 237,
+    "nominal_mean_gap_pct": 0.16878217229962422
+  },
+  "joint_by_threshold": {
+    "0": 5251,
+    "0.005": 2610,
+    "0.01": 2520,
+    "0.02": 2257,
+    "0.05": 1353
+  },
+  "raw_size": {
+    "waves": 681,
+    "planar_eligible": 290,
+    "failed_transfer": 161,
+    "joint_eligible": 148,
+    "joint_reduction_pct": 2.7092063673567943
+  },
+  "standard": {
+    "improve_planar": 3209,
+    "reverse_nominal_graph": 312
+  },
+  "joint_headroom_median_over_ref": 3.943260232089324,
+  "first_appearance_mean_m": 174.78751768119966,
+  "access_collisions_waves": 1110
+}

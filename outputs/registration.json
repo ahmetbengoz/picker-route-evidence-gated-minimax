@@ -1,0 +1,30 @@
+{
+  "matched_unique": 844,
+  "unmatched_level1": [
+    "H-04-11",
+    "L-04-11"
+  ],
+  "duplicate_codes": [
+    "H-04-11"
+  ],
+  "x": {
+    "gridlines": 33,
+    "holdout_n": 16,
+    "inches_per_unit": 3.0013628278903197,
+    "intercept_in": 2719.6991390507587,
+    "meters_per_unit": 0.07623461582841412,
+    "heldout_mae_m": 0.0898314256116965,
+    "heldout_max_m": 0.23460389153100722,
+    "full_label_resid_p95_m": 0.194021990221742
+  },
+  "y": {
+    "gridlines": 32,
+    "holdout_n": 16,
+    "inches_per_unit": 1.293040237818547,
+    "intercept_in": 3471.8292914585545,
+    "meters_per_unit": 0.03284322204059109,
+    "heldout_mae_m": 0.35090768533162037,
+    "heldout_max_m": 0.5566250547692534,
+    "full_label_resid_p95_m": 0.36842678814951774
+  }
+}

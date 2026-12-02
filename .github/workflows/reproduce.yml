@@ -1,0 +1,26 @@
+name: Reproduce CAD and aisle comparison
+on:
+  push:
+    branches: [cad-aisle-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python run.py
+      - name: Check published decisions
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('outputs/layout_summary.json').read_text())
+          assert (s['n'],s['transfer']['plane_pass'],s['transfer']['fail_graph'])==(5251,3816,1889)
+          assert s['methods']['Joint screen']['accepted']==2520
+          PYTHON
