@@ -19,8 +19,11 @@ jobs:
         run: |
           python - <<'PYTHON'
           import json
+          import hashlib
           from pathlib import Path
           s=json.loads(Path('outputs/layout_summary.json').read_text())
-          assert (s['n'],s['transfer']['plane_pass'],s['transfer']['fail_graph'])==(5251,3816,1889)
+          assert (s['n'],s['transfer']['plane_pass'],s['transfer']['fail_graph'])==(5251,3816,1887)
           assert s['methods']['Joint screen']['accepted']==2520
+          assert s['transfer']['nominal_graph_longer']==822
+          assert hashlib.sha256(Path('outputs/layout_tours.jsonl').read_bytes()).hexdigest()=='853470b5ecc70b2735abd4c2e63ad9ed0f8b610f55a8bc33094df75f8eb48688'
           PYTHON

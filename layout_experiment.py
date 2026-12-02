@@ -45,6 +45,13 @@ def main():
         w=row.waveNumber; points=waves[w]; xy=np.vstack([depot,points])
         ph,pv=np.moveaxis(np.abs(xy[:,None,:]-xy[None,:,:]),2,0)
         ids=[idx[depot]]+[idx[access[tuple(p)]] for p in points]
+        # Integer nanometres per coordinate unit make exact ties reproducible across BLAS builds.
+        sx,sy=round(mx*1e9),round(my*1e9)
+        ph_nm,pv_nm=sx*ph,sy*pv
+        gh_nm,gv_nm=sx*h[np.ix_(ids,ids)],sy*v[np.ix_(ids,ids)]
+        integer_mats=np.array([.5*ph_nm+pv_nm,2*ph_nm+pv_nm,.5*gh_nm+gv_nm,2*gh_nm+gv_nm])
+        graph_nm=gh_nm+gv_nm
+        plane_nm=ph_nm+pv_nm
         ph,pv=mx*ph,my*pv
         gh,gv=mx*h[np.ix_(ids,ids)],my*v[np.ix_(ids,ids)]
         aisle_points=np.array([depot]+[access[tuple(p)] for p in points])
@@ -53,12 +60,12 @@ def main():
         raw_graph=h[np.ix_(ids,ids)]+v[np.ix_(ids,ids)]
         mats=np.array([.5*ph+pv,2*ph+pv,.5*gh+gv,2*gh+gv])
         gn=gh+gv; pn=ph+pv
-        ref=nearest_matrix(gn); seed=nominal_two_opt(ref,gn)
+        ref=nearest_matrix(graph_nm); seed=nominal_two_opt(ref,graph_nm)
         # Both optimizers and both distance models see exactly the same jobs and reference.
         b=costs(ref,mats); data={'waveNumber':w,'date':row.date,'n_stops':len(points),
            'raw_match':row.raw_line_match,'n_access':len(set(ids[1:])),'ref_aisle':float(costs(ref,gn[None])[0]),
            'ref_plane':float(costs(ref,pn[None])[0])}
-        rr={name:best_of_two(ref,seed,ms,gn) for name,ms in zip(NAMES,(mats[:2],mats[2:],mats))}
+        rr={name:best_of_two(ref,seed,ms,graph_nm) for name,ms in zip(NAMES,(integer_mats[:2],integer_mats[2:],integer_mats))}
         r={'ref':ref,'seed':seed,**rr}
         for name,t in r.items():
             assert sorted(t)==list(range(len(points)))
@@ -75,7 +82,7 @@ def main():
         assert data['joint_jg']>=-EPS
         data['headroom']=handling_cap(b,costs(rr['joint'],mats))
         # Conventional NN + first-improvement 2-opt at the registered depot.
-        cr=nearest_matrix(pn); cs=nominal_two_opt(cr,pn)
+        cr=nearest_matrix(plane_nm); cs=nominal_two_opt(cr,plane_nm)
         for tag,mat in (('p',pn),('g',gn)):
             data['std_nn_'+tag]=float(costs(cr,mat[None])[0])
             data['std_2opt_'+tag]=float(costs(cs,mat[None])[0])

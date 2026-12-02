@@ -1,10 +1,10 @@
 {
   "checked_tours": 26255,
-  "max_direct_dijkstra_error_m": 2.8421709430404007e-13,
+  "max_direct_dijkstra_error_m": 2.2737367544323206e-13,
   "alt_planar_pass": 3817,
-  "alt_planar_fail_transfer": 1879,
+  "alt_planar_fail_transfer": 1876,
   "alt_joint_pass": 2530,
   "primary_joint_lost": 15,
   "primary_joint_new": 25,
-  "alt_nominal_saving_pct": 5.041168456462366
+  "alt_nominal_saving_pct": 5.037195545504913
 }
